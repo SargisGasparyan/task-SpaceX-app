@@ -2,11 +2,11 @@ import { useState, useMemo } from "react";
 import { useUpcomingLaunches } from "@/hooks/useLaunches";
 import { filterLaunchesByName } from "@/helpers";
 import type { LaunchWithRocket } from "@/types";
-import LaunchList from "./LaunchList";
-import { LaunchItemSkeleton } from "./skeletons";
-import SearchBar from "./SearchBar";
-import { LaunchModal } from "./modal";
-import ErrorComponent from "./ErrorComponent";
+import LaunchList from "@/components/LaunchList";
+import { LaunchItemSkeleton } from "@/components/skeletons";
+import SearchBar from "@/components/SearchBar";
+import { LaunchModal } from "@/components/modal";
+import ErrorComponent from "@/components/ErrorComponent";
 
 function Home() {
   const {

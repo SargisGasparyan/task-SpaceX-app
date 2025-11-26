@@ -1,5 +1,3 @@
-// SpaceX API Types
-
 export interface Rocket {
   id: string;
   name: string;

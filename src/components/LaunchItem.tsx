@@ -14,15 +14,31 @@ function LaunchItem({ launch, onClick }: LaunchItemProps) {
   const statusColor = getStatusColor(status);
 
   const patchUrl = launch.links?.patch?.small;
+  const largePatchUrl = launch.links?.patch?.large;
   const showImage = patchUrl && !imageError;
+
+  const handleMouseEnter = () => {
+    if (largePatchUrl) {
+      const existingLink = document.querySelector(
+        `link[rel="prefetch"][href="${largePatchUrl}"]`
+      );
+      if (!existingLink) {
+        const link = document.createElement("link");
+        link.rel = "prefetch";
+        link.as = "image";
+        link.href = largePatchUrl;
+        document.head.appendChild(link);
+      }
+    }
+  };
 
   return (
     <li
       className="bg-white rounded-lg shadow-md p-6 mb-4 hover:shadow-lg transition-shadow cursor-pointer"
       onClick={onClick}
+      onMouseEnter={handleMouseEnter}
     >
       <div className="flex gap-4">
-        {/* Патч миссии - всегда резервируем место для консистентного layout */}
         <div className="w-24 h-24 flex-shrink-0 flex items-center justify-center bg-gray-50 rounded-lg border border-gray-200">
           {showImage ? (
             <img
